@@ -15,5 +15,3 @@ venv/
 
 # Reports and simulation JSON are intentionally versioned so findings can be reviewed.
 
-# AIrsenal run output: progress-bar noise, regenerated on every run.
-reports/airsenal-latest.log
