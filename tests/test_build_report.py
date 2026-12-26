@@ -97,6 +97,23 @@ class InputValidationTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, "checked-out data revision"):
                         build_report.validate_inputs(self.metadata, self.metadata, self.team_path, data_path)
 
+    def test_expert_input_is_pinned_like_the_team_file(self):
+        expert_path = self.team_path.parent / "expert-input.json"
+        expert_path.write_text('{"schema_version": 1}', encoding="utf-8")
+        pinned = {**self.metadata, "expert_input": {"sha256": hashlib.sha256(expert_path.read_bytes()).hexdigest()}}
+        build_report.validate_inputs(pinned, pinned, self.team_path, expert_path=expert_path)
+        cases = {
+            "unpinned outputs with a file present": (self.metadata, self.metadata, expert_path),
+            "one output pinned differently": (pinned, {**pinned, "expert_input": {"sha256": "b" * 64}}, expert_path),
+            "pinned outputs but input disabled": (pinned, pinned, None),
+        }
+        for label, (simulation, transfers, path) in cases.items():
+            with self.subTest(label), self.assertRaisesRegex(ValueError, "current expert input"):
+                build_report.validate_inputs(simulation, transfers, self.team_path, expert_path=path)
+        expert_path.write_text('{"schema_version": 1, "edited": true}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "current expert input"):
+            build_report.validate_inputs(pinned, pinned, self.team_path, expert_path=expert_path)
+
 
 class HTMLRenderingTests(unittest.TestCase):
     def test_csv_names_and_news_are_visible_text_not_active_html(self):
@@ -137,6 +154,62 @@ class HTMLRenderingTests(unittest.TestCase):
         # Ordinary source links are allowed; they do not load a rendering dependency.
         self.assertTrue(any(tag == "a" and attrs.get("href", "").startswith("https://")
                             for tag, attrs in parsed.elements))
+
+
+class ExpertViewTests(unittest.TestCase):
+    """The Expert view compares picks with the model and keeps web text inert."""
+
+    def setUp(self):
+        hostile = '<script>alert("x")</script> [click](javascript:alert(1))'
+        source = {"url": "https://www.example.com/news(1)", "publisher": "<img src=x onerror=alert(1)>]Example",
+                  "published": "2026-12-04", "quote": hostile}
+        self.sim = {"captain": "Haaland", "vice_captain": "Saka"}
+        self.transfers = {
+            "players": [
+                {"pid": "1", "name": "Haaland", "club": "Man City", "position": "FWD", "total_points": 20.0, "owned": True},
+                {"pid": "2", "name": "Saka", "club": "Arsenal", "position": "MID", "total_points": 9.0, "owned": True,
+                 "availability": 0.0, "local_availability": 1.0, "weekly_availability": [0.0, 0.5, 0.5]},
+                {"pid": "3", "name": "Palmer", "club": "Chelsea", "position": "MID", "total_points": 12.0, "owned": False},
+            ],
+            "moves": [{"out": ["Saka"], "in": ["Palmer"], "out_ids": ["2"], "in_ids": ["3"], "net_gain": 1.5}],
+            "expert_input": {"applied": True, "collected_at": "2026-12-04T18:00:00+00:00",
+                             "news": [{"pid": "2", "player": "Saka", "club": "Arsenal", "status": "out",
+                                       "availability_by_gw": {"12": 0.0, "13": 0.5}, "summary": hostile, "sources": [source]}],
+                             "picks": [{"type": "captain", "pid": "3", "player": "Palmer", "club": "Chelsea", "note": "",
+                                        "sources": [source]}]},
+        }
+        self.transfers["single_moves"] = self.transfers["moves"]
+
+    def test_expert_view_compares_with_model_and_renders_safely(self):
+        blocks = build_report.expert_blocks(self.sim, self.transfers, "GW12–14", [12, 13, 14])
+        news_table = next(b for b in blocks if b["kind"] == "table")
+        self.assertEqual(news_table["rows"][0][3:7], ["100%", "0%", "50%", "50%"])
+        differences = next(b for b in blocks if b["kind"] == "list")["items"]
+        self.assertTrue(any("Palmer" in item and "not in your squad" in item for item in differences))
+        self.assertTrue(any("leading package buys **Palmer**" in item for item in differences))
+        # expert_input rejects markup in text fields; the HTML renderer must stay inert regardless.
+        parsed = RenderedHTML(build_report.render_html({"title": "Report", "blocks": blocks}))
+        self.assertTrue({"script", "img"}.isdisjoint(tag for tag, _ in parsed.elements))
+        self.assertIn('<script>alert("x")</script>', "".join(parsed.text))
+        links = [attrs["href"] for tag, attrs in parsed.elements if tag == "a"]
+        self.assertEqual(links, ["https://www.example.com/news%281%29"])
+
+    def test_expert_backing_is_shown_for_players_the_package_sells(self):
+        picks = self.transfers["expert_input"]["picks"]
+        picks.append({**picks[0], "type": "transfer_in", "pid": "2", "player": "Saka", "club": "Arsenal", "note": "3 of 4 writers"})
+        blocks = build_report.expert_blocks(self.sim, self.transfers, "GW12–14", [12, 13, 14])
+        differences = next(b for b in blocks if b["kind"] == "list")["items"]
+        self.assertIn("The leading package sells **Saka**, whom experts back: 3 of 4 writers.", differences)
+        picks_table = [b for b in blocks if b["kind"] == "table"][1]
+        saka = next(row for row in picks_table["rows"] if row[1] == "Saka")
+        self.assertTrue(saka[-1].startswith("3 of 4 writers; "))
+        self.assertIn("2026-12-04", saka[-1])
+
+    def test_missing_expert_input_explains_how_to_collect_it(self):
+        self.transfers["expert_input"] = {"applied": False, "reason": "No expert-input.json found."}
+        blocks = build_report.expert_blocks(self.sim, self.transfers, "GW12–14", [12, 13, 14])
+        self.assertIn("No expert-input.json found.", blocks[1]["text"])
+        self.assertIn("/expert-scan", blocks[1]["text"])
 
 
 if __name__ == "__main__":

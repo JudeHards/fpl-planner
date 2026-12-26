@@ -59,6 +59,21 @@ class MarginalScoringTests(unittest.TestCase):
         self.assertAlmostEqual(result["appearance"], .375)
         self.assertEqual(transfer.project_player(player, [], {"home": 1}), {"points": 0, "minutes": 0, "appearance": 0.0})
 
+    def test_expert_schedule_sets_each_weeks_availability(self):
+        player = self.player()
+        player.rates["expected_goals"] = .6
+        fixtures, baseline = [sim.Fixture("x", "home", "away", 1, 1)], {"home": 1}
+        full = transfer.project_player(player, fixtures, baseline)
+        # Out for the target week, back the next; the last listed value carries forward.
+        player.availability, player.local_availability, player.availability_by_gw = 0.0, 1.0, {12: 0.0, 13: 1.0}
+        self.assertEqual(transfer.project_player(player, fixtures, baseline, 12)["points"], 0)
+        self.assertEqual(transfer.project_player(player, fixtures, baseline, 13), full)
+        self.assertEqual(transfer.project_player(player, fixtures, baseline, 14), full)
+        # A suspension listed from a later week leaves earlier weeks on the local flag.
+        player.availability, player.availability_by_gw = 1.0, {13: 0.0}
+        self.assertEqual(transfer.project_player(player, fixtures, baseline, 12), full)
+        self.assertEqual(transfer.project_player(player, fixtures, baseline, 14)["appearance"], 0)
+
 
 class SquadExpectationTests(unittest.TestCase):
     def test_best_legal_xi_matches_brute_force(self):

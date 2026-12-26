@@ -37,9 +37,11 @@ import subprocess
 import sys
 import unicodedata
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
+
+import expert_input
 
 ROOT = Path(__file__).resolve().parent
 POSITIONS = {"Goalkeeper": "GKP", "Defender": "DEF", "Midfielder": "MID", "Forward": "FWD"}
@@ -124,6 +126,17 @@ class Player:
     availability: float
     history_games: int
     news: str
+    # Reviewed expert news (expert-input.json) can replace the local flag from a
+    # given gameweek. `availability` is then the target gameweek's value.
+    local_availability: float | None = None
+    availability_by_gw: dict[int, float] = field(default_factory=dict)
+    expert_summary: str = ""
+
+    def availability_in(self, gameweek):
+        """Availability for one gameweek of a multiweek horizon."""
+        if gameweek is None or not self.availability_by_gw:
+            return self.availability
+        return expert_input.scheduled_value(self.availability_by_gw, gameweek, self.local_availability)
 
 
 @dataclass
@@ -271,12 +284,32 @@ def fit_team_strength(matches, target_rows):
     return fixtures, baseline, fallbacks
 
 
-def fit_players(team_rows, roster, teams, history, snapshots, warnings, validate_squad=True):
+def resolve_player(requested, roster, teams):
+    """Match a Markdown or expert-input name within its club, accent-insensitively."""
+    club_matches = [code for code, r in teams.items()
+                    if normalise(requested["Club"]) in (normalise(r["name"]), normalise(r["short_name"]))]
+    if len(club_matches) != 1:
+        raise ValueError(f"Club does not resolve uniquely: {requested['Club']}")
+    club = club_matches[0]
+    candidates = []
+    for pid, r in roster.items():
+        names = [r["web_name"], r["first_name"] + " " + r["second_name"]]
+        if identifier(r["team_code"]) == club and normalise(requested["Player"]) in map(normalise, names):
+            candidates.append((pid, r))
+    if len(candidates) != 1:
+        raise ValueError(f"Player does not resolve uniquely: {requested['Player']} ({requested['Club']})")
+    pid, identity = candidates[0]
+    return pid, identity, club
+
+
+def fit_players(team_rows, roster, teams, history, snapshots, warnings, validate_squad=True, expert=None):
     """Fit requested players; transfer screening can pass a league-wide list.
 
     The simulator keeps squad validation on by default. Reusing the same fitting
     routine for candidates avoids giving incoming players a different model.
+    An applied expert_input.ExpertInput replaces local availability flags.
     """
+    expert_news = expert.news_by_pid if expert is not None else {}
     latest = max(r["_gw"] for rows in history.values() for r in rows)
     priors = defaultdict(lambda: defaultdict(float))
     prior_exposure = defaultdict(lambda: defaultdict(float))
@@ -296,19 +329,7 @@ def fit_players(team_rows, roster, teams, history, snapshots, warnings, validate
                 bonus_prior[pos][min(3, max(0, int(b)))] += w
     players = []
     for requested in team_rows:
-        club_matches = [code for code, r in teams.items()
-                        if normalise(requested["Club"]) in (normalise(r["name"]), normalise(r["short_name"]))]
-        if len(club_matches) != 1:
-            raise ValueError(f"Club does not resolve uniquely: {requested['Club']}")
-        club = club_matches[0]
-        candidates = []
-        for pid, r in roster.items():
-            names = [r["web_name"], r["first_name"] + " " + r["second_name"]]
-            if identifier(r["team_code"]) == club and normalise(requested["Player"]) in map(normalise, names):
-                candidates.append((pid, r))
-        if len(candidates) != 1:
-            raise ValueError(f"Player does not resolve uniquely: {requested['Player']} ({requested['Club']})")
-        pid, identity = candidates[0]
+        pid, identity, club = resolve_player(requested, roster, teams)
         pos = POSITIONS[identity["position"]]
         rows = history.get(pid, [])
         if not rows:
@@ -353,11 +374,22 @@ def fit_players(team_rows, roster, teams, history, snapshots, warnings, validate
         elif status == "d" and chance is None:
             availability = 0.75
             warnings.append(f"{requested['Player']}: doubtful without a percentage; assuming 75% availability.")
-        if availability < 1:
+        local, schedule, summary = availability, {}, ""
+        news = expert_news.get(pid)
+        if news:
+            # Reviewed news wins: /expert-scan has already weighed it against this flag's date.
+            schedule, summary = news["availability_by_gw"], news["summary"]
+            availability = expert_input.scheduled_value(schedule, expert.gameweek, local)
+            source = news["sources"][0]
+            weeks = ", ".join(f"GW{week} {value:.0%}" for week, value in schedule.items())
+            warnings.append(f"{requested['Player']}: expert news sets {weeks} (local flag {local:.0%}). "
+                            f"{summary} [{source['publisher']}, {source['published']}]")
+        elif availability < 1:
             warnings.append(f"{requested['Player']}: {availability:.0%} availability in local GW{snapshot.get('gw')} snapshot. {snapshot.get('news', '')}".strip())
         players.append(Player(requested["Player"], pid, club, requested["Club"], pos,
                               minutes, minute_weights, rates, bonuses, bonus_weights,
-                              availability, len(rows), snapshot.get("news", "")))
+                              availability, len(rows), snapshot.get("news", ""),
+                              local, schedule, summary))
     if len({p.pid for p in players}) != len(players):
         raise ValueError("The squad contains a duplicate player")
     if validate_squad and Counter(p.position for p in players) != Counter({"GKP": 2, "DEF": 5, "MID": 5, "FWD": 3}):
@@ -555,7 +587,10 @@ def build_report(args):
     season, gw, summary, teams, roster, history, snapshots, matches, target_rows, warnings = load_data(args)
     team_rows = read_team(args.team)
     fixtures, baseline, fallback_count = fit_team_strength(matches, target_rows)
-    players = fit_players(team_rows, roster, teams, history, snapshots, warnings)
+    expert = expert_input.load(expert_input.resolve_path(args), season, gw,
+                               lambda row: resolve_player(row, roster, teams)[0], timestamp(summary.get("deadline_time")))
+    warnings.extend(expert.warnings)
+    players = fit_players(team_rows, roster, teams, history, snapshots, warnings, expert=expert)
     if fallback_count:
         warnings.append(f"Used actual goals for {fallback_count} team-match xG blanks.")
     for p, requested in zip(players, team_rows):
@@ -607,7 +642,8 @@ def build_report(args):
                                "appearance_probability": statistics.mean(r[i] for r in appearances),
                                "autosub_probability": sub_counts[i] / args.iterations,
                                "availability": p.availability, "history_games": p.history_games,
-                               "rates_per_90": p.rates})
+                               "rates_per_90": p.rates,
+                               **({"local_availability": p.local_availability} if p.availability_by_gw else {})})
     # Pin the inputs in saved results so a report can reject a stale team snapshot.
     try:
         revision = subprocess.run(["git", "-C", str(args.data.parent), "rev-parse", "HEAD"],
@@ -617,7 +653,7 @@ def build_report(args):
         data_revision = None  # Also allow a downloaded dataset without Git installed.
     return {"season": season, "gameweek": gw, "deadline": summary.get("deadline_time"),
             "team_sha256": hashlib.sha256(args.team.read_bytes()).hexdigest(),
-            "data_revision": data_revision,
+            "data_revision": data_revision, "expert_input": expert.summary(),
             "team_file": str(args.team.resolve()), "data_directory": str(args.data.resolve()),
             "training_gameweeks": sorted({r["_gw"] for rows in history.values() for r in rows}),
             "training_matches": len(matches), "iterations": args.iterations, "pilot_iterations": pilot_count,
@@ -637,7 +673,9 @@ def build_report(args):
                 "Bonus is drawn independently from historical appearance distributions, not a match-wide BPS ranking.",
                 "Defensive actions and rare events use independent Poisson rates. Dismissal timing and bench cards are not modelled.",
                 "Percentiles describe simulated match variation, not uncertainty in estimated rates or future team news.",
-                "Training excludes multi-fixture player-gameweeks; future doubles are simulated match by match."]}
+                "Training excludes multi-fixture player-gameweeks; future doubles are simulated match by match."]
+                + (["Reviewed expert news in expert-input.json replaces the local availability flag for the players it lists. "
+                    "Like the local flag, it can double-count absences already present in minute samples."] if expert.applied else [])}
 
 
 def main(argv=None):
@@ -654,6 +692,7 @@ def main(argv=None):
     parser.add_argument("--captain", help="Optional squad name; must be in the XI")
     parser.add_argument("--vice-captain", help="Optional squad name; must be in the XI")
     parser.add_argument("--json-output", type=Path, help="Optional machine-readable report path")
+    expert_input.add_arguments(parser)
     args = parser.parse_args(argv)
     if args.iterations < 2 or args.lookback < 1:
         parser.error("--iterations must be at least 2 and --lookback must be positive")

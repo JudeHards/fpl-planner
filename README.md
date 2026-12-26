@@ -12,7 +12,9 @@ python3 build_report.py
 
 Open [the combined HTML report](reports/fpl-report.html) in a browser, or read
 [the Markdown report](reports/fpl-report.md) directly on GitHub. This command
-refreshes both analysis JSONs before compiling the report.
+refreshes both analysis JSONs before compiling the report. To add this week's team
+news and expert picks first, run `/expert-scan` in Claude Code: see
+[Expert news](#expert-news-optional).
 
 ```sh
 # Screen players and transfers separately:
@@ -48,12 +50,13 @@ missed. Holding is preferable when no package has a positive net gain. The model
 does not price the future value of saving a free transfer.
 
 Prices in `current-team.md` are **provisional selling values**, not verified FPL
-sale proceeds. To supply actual values, create a JSON object such as
+sale proceeds. The FPL Transfers page shows the exact ones when its pitch overlay is
+set to Selling Price. To override them without editing the file, create a JSON object such as
 `{"Palmer": 9.6, "João Pedro": 7.4}` and use
 `--selling-prices selling-prices.json` with either transfer or report command.
 Prices and bank values are in millions of pounds. All future projections use the
 same pre-deadline training cutoff and the same local availability information;
-the model does not predict injury recovery.
+the model does not predict injury recovery, though `expert-input.json` can schedule a return.
 
 ## GitHub and upstream data
 
@@ -72,15 +75,42 @@ git submodule update --init --recursive
 # Refresh from upstream main, regenerate findings, and record the new pin:
 git submodule update --remote --merge FPL-Core-Insights
 python3 build_report.py
-git add FPL-Core-Insights simulation-results.json transfer-results.json reports/
+git add FPL-Core-Insights current-team.md expert-input.json simulation-results.json transfer-results.json reports/
 git commit -m "Refresh FPL data and findings"
 git push
 ```
 
-Saved analyses include the team file's SHA-256 and data commit. Report compilation
-rejects mismatched outputs or a team/data checkout that has changed since they
-were generated. Keep custom analysis outside the submodule to make upstream
-updates straightforward.
+Saved analyses include the data commit and the SHA-256 of the team file and expert
+input. Report compilation rejects mismatched outputs, or a team file, expert input or
+data checkout that has changed since they were generated. Keep custom analysis outside
+the submodule to make upstream updates straightforward.
+
+## Expert news (optional)
+
+The model holds each local fitness flag for the whole horizon, so a player serving a
+one-match ban looks unavailable for three weeks. `/expert-scan` corrects that with this
+week's news. It is a Claude Code skill in `.claude/skills/expert-scan/`: open Claude Code
+in this folder and type `/expert-scan`. It needs no API key.
+
+The skill refreshes the data, checks that `current-team.md` is for the next gameweek, and
+looks up your squad, the model's targets and popular flagged players in public team news
+and expert articles. It records what it finds in `expert-input.json`, with a source for
+every entry, then rebuilds the report. The Python scripts still make no network requests;
+they only read the file.
+
+- **Availability news** replaces the local fitness flag, gameweek by gameweek, in both models.
+- **Expert picks** never change a projection. The report's Expert view compares them with
+  the model and lists where they disagree.
+
+An AI read the articles and made the judgements in `expert-input.json`, so check it before
+you act on it or commit it. A file for another gameweek is ignored with a warning, and an
+invalid entry stops the run.
+
+```sh
+python3 expert_input.py --watchlist         # who is worth looking up, from the saved results
+python3 expert_input.py --check             # validate the file and show how names resolved
+python3 build_report.py --no-expert-input   # leave the file out, to see what it changed
+```
 
 ## Current-team simulation
 
@@ -125,7 +155,8 @@ python3 simulate_points.py \
 2. **Estimate playing time and event rates.** Bootstrap recent minutes, weighting
    each week with a three-week half-life. Fit per-90 xG, xA, saves, defensive actions
    and negative events, adding three full matches of positional-average evidence
-   to stabilise small samples. Apply the latest local availability percentage.
+   to stabilise small samples. Apply the latest local availability percentage, or the
+   value in `expert-input.json` where there is one.
 3. **Estimate fixture strength.** Infer attack and defence from completed match xG,
    accounting for league home/away averages and adding four league-average matches
    per team. Missing match xG falls back to actual goals and triggers a note.
@@ -158,8 +189,9 @@ seed makes reruns with identical inputs and arguments reproducible.
 
 ## Practical limitations
 
-There are only five completed weeks in the current dataset. This is an exploratory
-model with no backtesting or calibration yet. It does not fetch live news.
+The model trains on the last eight completed gameweeks by default. It is exploratory,
+with no backtesting or calibration yet. It fetches no live news itself: that arrives only
+through `expert-input.json`.
 Historical minute samples can repeat injury absences already reflected in current
 availability, making some projections conservative. Conversely, a player who
 played every observed week has no unobserved rotation risk in their minute sample.

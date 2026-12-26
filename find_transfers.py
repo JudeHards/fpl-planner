@@ -8,10 +8,12 @@ Bank and free transfers default to the "Bank:" and "Free transfers:" lines in
 the team file; the flags override them.
      python3 find_transfers.py --selling-prices selling-prices.json
 
-Only the standard library and the checked-out FPL-Core-Insights CSVs are used.
+Only the standard library and the checked-out FPL-Core-Insights CSVs are used,
+plus the optional reviewed expert-input.json (see expert_input.py).
 All future weeks share one training cutoff: later fixtures never introduce later
-results, prices or injury news. This is a deterministic screening approximation
-to simulate_points.py, not a second Monte Carlo forecast or an FPL API client.
+results, prices or injury news; only expert-input.json can schedule availability.
+This is a deterministic screening approximation to simulate_points.py, not a
+second Monte Carlo forecast or an FPL API client.
 Read the comments and emitted assumptions before acting on a small point gain.
 """
 from __future__ import annotations
@@ -29,6 +31,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
+import expert_input
 import simulate_points as sim
 
 ROOT = Path(__file__).resolve().parent
@@ -73,8 +76,11 @@ def poisson_floor(mean, divisor):
     return result
 
 
-def project_player(player, fixtures, baseline):
+def project_player(player, fixtures, baseline, gameweek=None):
     """Integrate the fitted minute mixture and Poisson event expectations.
+
+    `gameweek` selects that week's availability when expert news schedules it;
+    without one, the target-gameweek availability is used.
 
     The marginal goal/xA allocation follows rate / team baseline, capped at one.
     Unlike a squad Monte Carlo trial we do not renormalise shares among whichever
@@ -87,7 +93,8 @@ def project_player(player, fixtures, baseline):
     applicable = [f for f in fixtures if player.team in (f.home, f.away)]
     minute_play = sum(w for (duration, _), w in zip(player.minutes, weights) if duration > 0)
     # Availability is shared across fixtures within a double GW, as in simulation.
-    appearance = player.availability * (1 - (1 - minute_play) ** len(applicable))
+    available = player.availability_in(gameweek)
+    appearance = available * (1 - (1 - minute_play) ** len(applicable))
     for fixture in applicable:
         goals_for = fixture.home_xg if player.team == fixture.home else fixture.away_xg
         goals_against = fixture.away_xg if player.team == fixture.home else fixture.home_xg
@@ -113,8 +120,8 @@ def project_player(player, fixtures, baseline):
             score -= 3 * poisson_tail(player.rates["red_cards"] * exposure, 1)
             score += exposure * (-2 * player.rates["own_goals"] + 5 * player.rates["penalties_saved"]
                                  - 2 * player.rates["penalties_missed"])
-            points += player.availability * probability * score
-            minutes += player.availability * probability * duration
+            points += available * probability * score
+            minutes += available * probability * duration
     return {"points": points, "minutes": minutes, "appearance": appearance}
 
 
@@ -471,7 +478,10 @@ def data_revision(data):
 def build_report(args):
     season, gw, summary, teams, roster, history, snapshots, matches, first_rows, warnings = sim.load_data(args)
     team_rows = sim.read_team(args.team)
-    owned_fitted = sim.fit_players(team_rows, roster, teams, history, snapshots, warnings)
+    expert = expert_input.load(expert_input.resolve_path(args), season, gw,
+                               lambda row: sim.resolve_player(row, roster, teams)[0], sim.timestamp(summary.get("deadline_time")))
+    warnings.extend(expert.warnings)
+    owned_fitted = sim.fit_players(team_rows, roster, teams, history, snapshots, warnings, expert=expert)
     owned_ids = {p.pid for p in owned_fitted}
     # Exclude never-used players: positional priors alone are not enough evidence
     # to advise a transfer. Keep any owned zero-minute player so it can be sold.
@@ -479,7 +489,7 @@ def build_report(args):
     requests = [{"Player": roster[pid]["first_name"] + " " + roster[pid]["second_name"],
                  "Club": teams[sim.identifier(roster[pid]["team_code"])]["name"]} for pid in eligible]
     candidate_warnings = []
-    fitted = sim.fit_players(requests, roster, teams, history, snapshots, candidate_warnings, validate_squad=False)
+    fitted = sim.fit_players(requests, roster, teams, history, snapshots, candidate_warnings, validate_squad=False, expert=expert)
     # All weeks use the SAME matches/history/snapshot dictionaries loaded above.
     # Only the schedule changes; calling load_data for later weeks would leak data.
     weeks, raw_weeks, baseline = [], [], None
@@ -514,7 +524,7 @@ def build_report(args):
                     excluded_prices += 1
                     continue
                 price = None
-        projections = [project_player(player, fixtures, baseline) for fixtures in weeks]
+        projections = [project_player(player, fixtures, baseline, gw + j) for j, fixtures in enumerate(weeks)]
         players.append({"pid": player.pid, "name": owned_by_id[player.pid].name if player.pid in owned_by_id else roster[player.pid]["web_name"],
                         "club": teams[player.team]["name"], "position": player.position, "price": price,
                         "weekly_points": [p["points"] for p in projections],
@@ -523,6 +533,9 @@ def build_report(args):
                         "weekly_appearance_probability": [p["appearance"] for p in projections],
                         "availability": player.availability, "history_games": player.history_games,
                         "news": player.news, "owned": player.pid in owned_ids,
+                        **({"local_availability": player.local_availability,
+                            "weekly_availability": [player.availability_in(gw + j) for j in range(len(weeks))]}
+                           if player.availability_by_gw else {}),
                         "fixtures": [{"gameweek": gw + j, "opponents": [teams[f.away if player.team == f.home else f.home]["name"] + (" (H)" if player.team == f.home else " (A)")
                                                                               for f in fixtures if player.team in (f.home, f.away)]}
                                      for j, fixtures in enumerate(weeks)]})
@@ -540,13 +553,17 @@ def build_report(args):
                                           baseline_projection, gw, args.horizon, args.top, args.max_transfers)
     if excluded_prices:
         warnings.append(f"Excluded {excluded_prices} candidates with no usable snapshot price.")
-    warnings.append(f"No live data was fetched. All projections use local pre-GW{gw} evidence and availability held fixed throughout the horizon.")
+    if expert.applied:
+        warnings.append(f"No live data was fetched. Projections use local pre-GW{gw} evidence; availability is held fixed through the horizon "
+                        f"except for {len(expert.news)} player(s) scheduled by reviewed expert news collected {expert.collected_at}.")
+    else:
+        warnings.append(f"No live data was fetched. All projections use local pre-GW{gw} evidence and availability held fixed throughout the horizon.")
     if candidate_warnings:
         warnings.append(f"{len(candidate_warnings)} candidate availability notices are recorded in candidate_availability_notes; inspect player availability/news before buying.")
     return {"season": season, "gameweek": gw, "horizon": args.horizon,
             "deadline": summary.get("deadline_time"), "bank": money_units(args.bank) / 10,
             "free_transfers": args.free_transfers, "team_sha256": hashlib.sha256(args.team.read_bytes()).hexdigest(),
-            "data_revision": data_revision(args.data),
+            "data_revision": data_revision(args.data), "expert_input": expert.summary(),
             "training_gameweeks": sorted({r["_gw"] for rows in history.values() for r in rows}), "training_matches": len(matches),
             "players": sorted(players, key=lambda p: (-p["total_points"], p["pid"])),
             "candidates": candidates[:args.top], "current_team": baseline_projection,
@@ -557,7 +574,8 @@ def build_report(args):
                 "Markdown prices are provisional selling proceeds unless overridden with --selling-prices JSON. FPL selling prices can differ from market prices because only half of a price rise is retained.",
                 "Incoming prices are from the latest eligible local playerstats snapshot, already in £m. No price-change forecasts are made.",
                 "All moves happen before the first gameweek; the resulting squad is held for the entire horizon. Hits cost four points per transfer beyond the supplied free transfers, paid once. No chips or later transfers are modelled.",
-                "All candidate fitting uses one pre-target training cutoff. Later weeks change fixtures only; availability and minute distributions remain fixed.",
+                "All candidate fitting uses one pre-target training cutoff. Later weeks change fixtures only; minute distributions remain fixed, and so does availability"
+                + (", except where reviewed expert news in expert-input.json schedules it by gameweek (expert picks never change a projection)." if expert.applied else "."),
                 "Deterministic screening integrates the same fitted rates and minute distributions as the simulator, but omits squad-dependent goal/assist share normalisation. Compare every transfer gain with the analytic hold baseline, not the Monte Carlo total.",
                 "Each week selects the highest projected legal XI and its highest projected captain/vice; bench effects are evaluated after XI selection. Captain fallback and legal autosubs use independent appearance probabilities.",
                 "Bonus is an independent historical mean, xA approximates FPL assists, and Poisson assumptions approximate defensive contributions, saves and rare events. Current availability may double-count historical injury absence.",
@@ -581,6 +599,7 @@ def parse_args(argv=None):
     parser.add_argument("--max-transfers", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--json-output", type=Path)
+    expert_input.add_arguments(parser)
     args = parser.parse_args(argv)
     if min(args.horizon, args.lookback, args.top) < 1:
         parser.error("--horizon, --lookback and --top must be positive")

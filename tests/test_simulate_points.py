@@ -11,6 +11,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import expert_input
 import simulate_points as simulation
 
 
@@ -233,6 +234,39 @@ class SimulationTests(unittest.TestCase):
         for scores, appearances, duration in zip(points, played, minutes):
             self.assertEqual(scores[12], 4 if duration[12] else 0)
             self.assertEqual(appearances[12], duration[12] > 0)
+
+
+class ExpertAvailabilityTests(unittest.TestCase):
+    """Reviewed expert news replaces the local fitness flag from its first listed week."""
+
+    def fit(self, expert=None):
+        roster = {"7": {"web_name": "Saka", "first_name": "Bukayo", "second_name": "Saka",
+                        "team_code": "3", "position": "Midfielder"}}
+        teams = {"3": {"name": "Arsenal", "short_name": "ARS"}}
+        row = {**dict.fromkeys(simulation.METRICS, "0"), "minutes": "90", "starts": "1", "bonus": "0",
+               "_gw": 10, "_position": "MID"}
+        snapshots = {"7": {"gw": "10", "chance_of_playing_next_round": "", "status": "a", "news": ""}}
+        warnings = []
+        [player] = simulation.fit_players([{"Player": "Saka", "Club": "Arsenal"}], roster, teams, {"7": [row]},
+                                          snapshots, warnings, validate_squad=False, expert=expert)
+        return player, warnings
+
+    def test_expert_schedule_overrides_target_week_and_keeps_local_flag(self):
+        news = {"pid": "7", "availability_by_gw": {12: 0.0, 13: 0.5}, "summary": "Hamstring.",
+                "sources": [{"publisher": "Example Sport", "published": "2026-12-04"}]}
+        expert = expert_input.ExpertInput("expert-input.json", "f" * 64, True, "", "2026-2027", 12, "", news=[news])
+        player, warnings = self.fit(expert)
+        self.assertEqual((player.availability, player.local_availability), (0.0, 1.0))
+        self.assertEqual([player.availability_in(week) for week in (None, 12, 13, 14)], [0.0, 0.0, 0.5, 0.5])
+        self.assertIn("expert news sets GW12 0%, GW13 50% (local flag 100%)", warnings[-1])
+
+    def test_unapplied_or_absent_expert_input_leaves_local_flag(self):
+        stale = expert_input.ExpertInput("expert-input.json", "f" * 64, False, "Another gameweek.",
+                                         news=[{"pid": "7", "availability_by_gw": {12: 0.0}}])
+        for expert in (None, stale):
+            with self.subTest(expert=expert):
+                player, warnings = self.fit(expert)
+                self.assertEqual((player.availability, player.availability_by_gw, warnings), (1.0, {}, []))
 
 
 if __name__ == "__main__":

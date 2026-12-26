@@ -6,6 +6,8 @@
     python3 build_report.py --from-json
 
 Bank and free transfers come from current-team.md unless the flags are given.
+Reviewed expert news in expert-input.json (written by the /expert-scan Claude Code
+skill) is used when present; pass --no-expert-input to leave it out.
 
 The default recomputes both analyses, avoiding a report assembled from stale JSON.
 HTML is self-contained and printable; Markdown is the same report for GitHub.
@@ -23,6 +25,8 @@ import subprocess
 import sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
+
+import expert_input
 
 ROOT = Path(__file__).resolve().parent
 
@@ -69,7 +73,121 @@ def fixture_text(player):
     return "; ".join(f"GW{f['gameweek']}: {', '.join(f['opponents']) or 'Blank'}" for f in player.get("fixtures", []))
 
 
-def validate_inputs(simulation, transfers, team_path, data_path=None):
+def availability_text(player):
+    if "weekly_availability" in player:
+        return " / ".join(f"{value:.0%}" for value in player["weekly_availability"]) + " (expert)"
+    if "local_availability" in player:
+        return f"{player['availability']:.0%} (expert)"
+    return f"{player['availability']:.0%}"
+
+
+def local_time(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Dublin")).strftime("%d %B %Y, %H:%M %Z")
+
+
+def source_text(sources):
+    return "; ".join(f"{s['publisher']}, {s['published']}" for s in sources)
+
+
+def source_link(source):
+    # Publisher names and URLs come from web pages: keep them inert in both renderers.
+    label = re.sub(r"[\[\]()`*|]", "", source["publisher"]).strip() or "Source"
+    url = source["url"].replace("(", "%28").replace(")", "%29")
+    return f"[{label}, {source['published']}]({url})"
+
+
+def expert_blocks(sim, transfers, span, weeks):
+    """Expert news and picks beside the model. Picks never change a projection."""
+    info = transfers.get("expert_input") or {}
+    blocks = [section("Expert view")]
+    if not info.get("applied"):
+        reason = info.get("reason") or "These analyses predate expert input support."
+        blocks.append(text_block(f"No expert input was applied. {reason} Run `/expert-scan` in Claude Code before the deadline "
+                                 "to collect team news and expert picks into expert-input.json."))
+        return blocks
+    blocks.append(text_block(f"Collected {local_time(info['collected_at'])} by the `/expert-scan` agent from public team news and expert articles, "
+                             "then validated against the local data. Expert availability replaces the local fitness flag in both models "
+                             "for the gameweeks shown; expert picks never change a projection."))
+    players = {p["pid"]: p for p in transfers["players"]}
+    blocks.append({"kind": "subheading", "text": "Availability news applied"})
+    if info["news"]:
+        rows = []
+        for item in info["news"]:
+            p = players.get(item["pid"], {})
+            schedule = {int(week): value for week, value in item["availability_by_gw"].items()}
+            local = p.get("local_availability")
+            weekly = [expert_input.scheduled_value(schedule, week, local) for week in weeks]
+            rows.append([p.get("name", item["player"]), p.get("club", item["club"]), "Yes" if p.get("owned") else "No",
+                         f"{local:.0%}" if local is not None else "—",
+                         *[f"{value:.0%}" if value is not None else "—" for value in weekly],
+                         item["summary"], source_text(item["sources"])])
+        blocks.append(table(["Player", "Club", "Owned", "Local flag"] + [f"GW{w}" for w in weeks] + ["News", "Source"], rows))
+    else:
+        blocks.append(text_block("The collected sources reported no availability changes for the watched players."))
+
+    rank = {}
+    for pos in ("GKP", "DEF", "MID", "FWD"):
+        ordered = sorted((p for p in transfers["players"] if p["position"] == pos), key=lambda p: (-p["total_points"], p["pid"]))
+        rank.update({p["pid"]: i + 1 for i, p in enumerate(ordered)})
+    packages = [m for key in ("single_moves", "pair_moves", "triple_moves") for m in transfers.get(key, [])] or transfers["moves"]
+
+    def best_gain(pid, side):
+        gains = [m["net_gain"] for m in packages if pid in m[side]]
+        return max(gains) if gains else None
+
+    rows, differences = [], []
+    order = {kind: i for i, kind in enumerate(expert_input.PICK_TYPES)}
+    for pick in sorted(info["picks"], key=lambda pick: (order[pick["type"]], -len(pick["sources"]), pick["player"])):
+        p = players.get(pick["pid"])
+        name = p["name"] if p else pick["player"]
+        if pick["type"] == "captain":
+            view = ("Model captain" if name == sim["captain"] else "Model vice-captain" if name == sim["vice_captain"]
+                    else f"Model captains {sim['captain']}" if p and p["owned"] else "Not in your squad")
+            if name != sim["captain"]:
+                differences.append(f"Experts favour **{name}** as captain; the model captains **{sim['captain']}**"
+                                   + ("." if p and p["owned"] else f", and {name} is not in your squad."))
+        elif pick["type"] == "transfer_in":
+            gain = best_gain(pick["pid"], "in_ids")
+            view = ("Not screened (no price or minutes history)" if p is None else "Already in your squad" if p["owned"]
+                    else f"In a searched package (best net {gain:+.2f})" if gain is not None else "Not in any top package")
+            if p and not p["owned"] and rank[p["pid"]] > 10:
+                differences.append(f"Experts back **{name}**, but the model ranks them #{rank[p['pid']]} among {p['position']} players "
+                                   f"over {span} ({p['total_points']:.2f} xPts).")
+        else:
+            gain = best_gain(pick["pid"], "out_ids")
+            view = ("Not in your squad" if p is None or not p["owned"]
+                    else f"Sold in a searched package (best net {gain:+.2f})" if gain is not None else "Model keeps")
+            if p and p["owned"] and gain is None:
+                differences.append(f"Experts suggest selling **{name}**, but no top package sells them.")
+        rows.append([{"captain": "Captain", "transfer_in": "Buy", "transfer_out": "Sell"}[pick["type"]], name,
+                     p["club"] if p else pick["club"], f"{p['total_points']:.2f}" if p else "—",
+                     f"#{rank[p['pid']]} {p['position']}" if p else "—", view,
+                     "; ".join(filter(None, [pick.get("note"), source_text(pick["sources"])]))])
+    blocks.append({"kind": "subheading", "text": "Expert picks compared with the model"})
+    if rows:
+        blocks.append(table(["Pick", "Player", "Club", f"{span} xPts", "Model rank", "Model's view", "Expert backing"], rows))
+    else:
+        blocks.append(text_block("No expert transfer or captain picks were collected."))
+    if transfers["moves"]:
+        backed = {pick["pid"]: pick.get("note") for pick in info["picks"] if pick["type"] == "transfer_in"}
+        best = transfers["moves"][0]
+        differences += [f"The leading package buys **{name}**, whom none of the collected expert sources recommends."
+                        for pid, name in zip(best["in_ids"], best["in"]) if pid not in backed]
+        differences += [f"The leading package sells **{name}**, whom experts back" + (f": {backed[pid]}." if backed[pid] else ".")
+                        for pid, name in zip(best["out_ids"], best["out"]) if pid in backed]
+    blocks.append({"kind": "subheading", "text": "Where experts and the model differ"})
+    blocks.append({"kind": "list", "items": differences or ["No material disagreements between the collected expert picks and the model."]})
+    sources = {}
+    for item in info["news"] + info["picks"]:
+        for source in item["sources"]:
+            sources.setdefault(source["url"], source)
+    if sources:
+        blocks.append({"kind": "subheading", "text": "Expert sources"})
+        blocks.append({"kind": "list", "items": [source_link(source) for source in sources.values()]})
+    return blocks
+
+
+def validate_inputs(simulation, transfers, team_path, data_path=None, expert_path=None):
     # The two methods have different expected totals, but must refer to the same
     # season, target, squad and data revision. Never silently splice old outputs.
     for key in ("season", "gameweek", "training_gameweeks", "training_matches"):
@@ -81,6 +199,12 @@ def validate_inputs(simulation, transfers, team_path, data_path=None):
     for label, report in (("Simulation", simulation), ("Transfers", transfers)):
         if report.get("team_sha256") != digest:
             raise ValueError(f"{label} JSON does not match the current team file; rerun without --from-json")
+    # Expert news changes projections too, so it is pinned the same way. A file
+    # that was present but not applied (another gameweek) is still pinned.
+    expected = expert_input.file_sha256(expert_path)
+    for label, report in (("Simulation", simulation), ("Transfers", transfers)):
+        if (report.get("expert_input") or {}).get("sha256") != expected:
+            raise ValueError(f"{label} JSON does not match the current expert input; rerun without --from-json")
     if simulation.get("data_revision") != transfers.get("data_revision"):
         raise ValueError("Analyses use different data revisions; rerun without --from-json")
     if data_path is not None:
@@ -121,6 +245,12 @@ def make_document(sim, transfers, created):
     blocks.append(text_block(f"Budget assumed: **{money(transfers['bank'])}**. Free transfers assumed: **{transfers['free_transfers']}**. "
                              "Listed squad prices are provisional sale proceeds unless explicitly overridden. "
                              "Check the selling values shown in FPL before acting. All proposed packages are made now and then held through the horizon; future transfers are not planned."))
+    expert = transfers.get("expert_input") or {}
+    if expert.get("applied"):
+        blocks.append(text_block(f"Projections include reviewed expert availability news for **{len(expert['news'])} player(s)**, "
+                                 f"collected {local_time(expert['collected_at'])}. The Expert view section lists the sources and compares expert picks with the model."))
+    else:
+        blocks.append(text_block("Expert news: not applied. " + (expert.get("reason") or "These analyses predate expert input support.")))
 
     blocks.append(section("Current team and selection"))
     blocks.append(text_block(f"The Monte Carlo forecast for GW{gw} is **{sim['expected_points']:.2f} points**, including captaincy and automatic substitutions. "
@@ -133,7 +263,7 @@ def make_document(sim, transfers, created):
         target = squad_lookup[p["name"]]
         rows.append([p["name"], p["position"], p["role"], money(target["selling_price"]),
                      f"{p['expected_points']:.2f}", f"{target['total_points']:.2f}",
-                     f"{p['expected_minutes']:.0f}", f"{p['availability']:.0%}"])
+                     f"{p['expected_minutes']:.0f}", availability_text(p)])
     blocks.append(table(["Player", "Pos", "Selection", "Assumed sale", f"GW{gw} MC xPts", f"{span} screen xPts", "Next GW minutes", "Availability"], rows))
     blocks.append(text_block("Player xPts above are before captain doubling and bench selection. Availability is the local fitness flag; "
                              "expected minutes also reflect recent starts and nonappearances. The multiweek screen is an analytic approximation, so its values differ slightly from the simulation."))
@@ -173,6 +303,8 @@ def make_document(sim, transfers, created):
         if best.get("reason"):
             blocks.append(text_block(best["reason"]))
 
+    blocks.extend(expert_blocks(sim, transfers, span, weeks))
+
     blocks.append(section("Players to watch by position"))
     blocks.append(text_block("These are the highest projected unowned players, regardless of whether you can afford them in a direct swap. "
                              "Use the package tables above for budget-checked options. All prices are the local snapshot's buying prices."))
@@ -182,14 +314,14 @@ def make_document(sim, transfers, created):
         blocks.append({"kind": "subheading", "text": label})
         blocks.append(table(["Player", "Club", "Buy", f"{span} xPts", "Availability", "Fixtures"],
                             [[p["name"], p["club"], money(p["price"]), f"{p['total_points']:.2f}",
-                              f"{p['availability']:.0%}", fixture_text(p)] for p in candidates]))
+                              availability_text(p), fixture_text(p)] for p in candidates]))
 
     blocks.append(section("Availability and checks before acting"))
     notes = [note for note in dict.fromkeys(sim.get("warnings", []) + transfers.get("warnings", []))
              if "candidate_availability_notes" not in note]
     for p in transfers["players"]:
         if p["pid"] in displayed_incoming and (p["availability"] < 1 or p.get("news")):
-            notes.append(f"Suggested incoming player {p['name']} ({p['club']}): {p['availability']:.0%} availability. {p.get('news') or 'No further news supplied.'}")
+            notes.append(f"Suggested incoming player {p['name']} ({p['club']}): {availability_text(p)} availability. {p.get('news') or 'No further news supplied.'}")
     blocks.append({"kind": "list", "items": notes or ["No warnings were reported by the input checks."]})
     blocks.append(text_block("Before making a move, confirm your bank balance, free transfers, selling prices and the latest team news in FPL. "
                              "No transfer has been submitted by these scripts."))
@@ -356,10 +488,13 @@ def main(argv=None):
     parser.add_argument("--simulation-json", type=Path, default=ROOT / "simulation-results.json")
     parser.add_argument("--transfers-json", type=Path, default=ROOT / "transfer-results.json")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "reports")
+    expert_input.add_arguments(parser)
     args = parser.parse_args(argv)
+    expert_path = expert_input.resolve_path(args)
     try:
         if not args.from_json:
             common = ["--team", str(args.team), "--data", str(args.data), "--lookback", str(args.lookback)]
+            common += ["--expert-input", str(expert_path)] if expert_path else ["--no-expert-input"]
             if args.season:
                 common += ["--season", args.season]
             if args.gameweek is not None:
@@ -377,7 +512,7 @@ def main(argv=None):
             run_analysis(command)
         sim = json.loads(args.simulation_json.read_text(encoding="utf-8"))
         transfers = json.loads(args.transfers_json.read_text(encoding="utf-8"))
-        validate_inputs(sim, transfers, args.team, args.data)
+        validate_inputs(sim, transfers, args.team, args.data, expert_path)
         created = datetime.now(ZoneInfo("Europe/Dublin")).strftime("%d %B %Y, %H:%M %Z")
         document = make_document(sim, transfers, created)
         args.output_dir.mkdir(parents=True, exist_ok=True)

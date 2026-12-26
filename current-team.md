@@ -1,40 +1,40 @@
 # Current FPL team
 
-Last updated: 21 November 2026
+Last updated: 26 December 2026
 
-Snapshot read from the signed-in FPL Transfers page for Gameweek 11 (deadline Sat 21 Nov, 11:00). Prices are the single price shown per player on that page; the page does not separate current price from selling price, so treat them as provisional selling values. Fixtures are as shown on the page.
+Snapshot read from the signed-in FPL Transfers page for Gameweek 17 (deadline Sat 26 Dec, 11:00). Prices of the other 12 players are FPL's exact selling prices, read with the pitch overlay set to Selling Price. Fixtures are as shown on the page.
 
-Changes since Gameweek 10: Thomas (Coventry City) → Van Hecke (Spurs); Emersonn (Ipswich Town) → Barry (Everton).
+Gameweek 17 transfers, as reported by the manager and not re-read from the FPL site: Rogers, Mbeumo and Evanilson out; B.Fernandes, Gomez and Calvert-Lewin in. Their prices, the bank and the free transfers left are worked out from the local data.
 
-Gameweek: 11  
-Bank: £2.3m  
-Free transfers: 1  
+Gameweek: 17  
+Bank: £0.7m  
+Free transfers: 2  
 Chips: Wildcard played GW4; Triple Captain played GW3; Free Hit and Bench Boost available
 
 | Player | Club | Price | Opponent | Venue | Selection |
 | --- | --- | --- | --- | --- | --- |
-| Raya | Arsenal | £6.1m | Newcastle | Away | GK |
-| Scherpen | Ipswich Town | £4.4m | Spurs | Away | GK |
-| Gabriel | Arsenal | £8.0m | Newcastle | Away | DEF |
-| Konsa | Arsenal | £4.7m | Newcastle | Away | DEF |
-| Ajer | Brentford | £4.5m | Everton | Home | DEF |
-| Van Hecke | Spurs | £5.0m | Ipswich Town | Home | DEF |
-| De Cuyper | Brighton | £5.0m | Hull City | Away | DEF |
-| Rogers | Chelsea | £7.9m | Leeds | Home | MID |
-| Tavernier | Bournemouth | £6.5m | Nott'm Forest | Home | MID |
-| Lewis-Potter | Brentford | £5.5m | Everton | Home | MID |
-| Groß | Brighton | £6.2m | Hull City | Away | MID |
-| Mbeumo | Man Utd | £7.8m | Liverpool | Away | MID |
-| Evanilson | Bournemouth | £6.3m | Nott'm Forest | Home | FWD |
-| Barry | Everton | £5.6m | Brentford | Away | FWD |
-| Haaland | Man City | £15.6m | Fulham | Home | FWD |
+| Raya | Arsenal | £6.1m | Crystal Palace | Away | GK |
+| Scherpen | Ipswich Town | £4.3m | Brentford | Home | GK |
+| Gabriel | Arsenal | £8.1m | Crystal Palace | Away | DEF |
+| Konsa | Arsenal | £4.5m | Crystal Palace | Away | DEF |
+| Ajer | Brentford | £4.6m | Ipswich Town | Away | DEF |
+| Van Hecke | Spurs | £5.1m | Bournemouth | Home | DEF |
+| De Cuyper | Brighton | £5.2m | Fulham | Away | DEF |
+| B.Fernandes | Man Utd | £11.7m | Nott'm Forest | Home | MID |
+| Tavernier | Bournemouth | £6.5m | Spurs | Away | MID |
+| Lewis-Potter | Brentford | £5.6m | Ipswich Town | Away | MID |
+| Groß | Brighton | £6.2m | Fulham | Away | MID |
+| Gomez | Brighton | £5.1m | Fulham | Away | MID |
+| Calvert-Lewin | Leeds | £6.5m | Aston Villa | Away | FWD |
+| Barry | Everton | £5.6m | Sunderland | Home | FWD |
+| Haaland | Man City | £15.7m | Newcastle | Away | FWD |
 
 Availability flags come from the local data and may be stale. The Transfers screen does not show the starting XI, bench order or captaincy, so the simulator chooses its own.
 
 ## Simulate this squad
 
 ```sh
-python3 simulate_points.py --gameweek 11
+python3 simulate_points.py --gameweek 17
 python3 build_report.py
 ```
 

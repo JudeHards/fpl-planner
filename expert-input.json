@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "season": "2026-2027",
+  "gameweek": 17,
+  "collected_at": "2026-12-26T09:42:00Z",
+  "player_news": [
+    {
+      "player": "Mbeumo",
+      "club": "Man Utd",
+      "status": "doubt",
+      "availability_by_gw": {
+        "17": 0.5,
+        "18": 0.5,
+        "19": 0.5
+      },
+      "summary": "Foot problem: seen limping after the GW16 defeat at Arsenal. The club has given no update or timescale.",
+      "sources": [
+        {
+          "url": "https://www.espn.in/football/story/_/id/50877353/manchester-united-vs-nottingham-forest-team-news-injury-updates",
+          "publisher": "ESPN",
+          "published": "2026-12-25"
+        },
+        {
+          "url": "https://aljazeera.com/sports/2026/12/26/manchester-united-vs-nottingham-forest-premier-league-teams-prediction",
+          "publisher": "Al Jazeera",
+          "published": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "player": "Kelleher",
+      "club": "Brentford",
+      "status": "suspended",
+      "availability_by_gw": {
+        "17": 0,
+        "18": 1,
+        "19": 1
+      },
+      "summary": "One-match ban after his GW16 red card; available again from GW18.",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+          "publisher": "Fantasy Football Scout",
+          "published": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "player": "Wissa",
+      "club": "Newcastle",
+      "status": "suspended",
+      "availability_by_gw": {
+        "17": 0,
+        "18": 1,
+        "19": 1
+      },
+      "summary": "One-match ban for five bookings; available again from GW18.",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+          "publisher": "Fantasy Football Scout",
+          "published": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "player": "Araujo",
+      "club": "Liverpool",
+      "status": "suspended",
+      "availability_by_gw": {
+        "17": 0,
+        "18": 1,
+        "19": 1
+      },
+      "summary": "One-match ban for five bookings; available again from GW18.",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+          "publisher": "Fantasy Football Scout",
+          "published": "2026-12-23"
+        }
+      ]
+    }
+  ],
+  "expert_picks": [
+    {
+      "type": "captain",
+      "player": "Haaland",
+      "club": "Man City",
+      "note": "First choice of both writers",
+      "sources": [
+        {
+          "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+          "publisher": "RotoWire (Adam Zdroik)",
+          "published": "2026-12-24"
+        },
+        {
+          "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-17-article-26-27",
+          "publisher": "Fantasy Football Hub (Chris Tan)",
+          "published": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Haaland",
+      "club": "Man City",
+      "note": "4 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "De Cuyper",
+      "club": "Brighton",
+      "note": "4 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Gabriel",
+      "club": "Arsenal",
+      "note": "4 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Gomez",
+      "club": "Brighton",
+      "note": "4 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Thiago",
+      "club": "Brentford",
+      "note": "4 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        },
+        {
+          "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+          "publisher": "RotoWire (Adam Zdroik)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Jacquet",
+      "club": "Liverpool",
+      "note": "4 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Rogers",
+      "club": "Chelsea",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Wirtz",
+      "club": "Liverpool",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Verbruggen",
+      "club": "Brighton",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Branthwaite",
+      "club": "Everton",
+      "note": "3 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        },
+        {
+          "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+          "publisher": "RotoWire (Adam Zdroik)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "O.Dango",
+      "club": "Brentford",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "João Pedro",
+      "club": "Chelsea",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Delap",
+      "club": "Nott'm Forest",
+      "note": "3 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "B.Fernandes",
+      "club": "Man Utd",
+      "note": "2 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        },
+        {
+          "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+          "publisher": "RotoWire (Adam Zdroik)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Barry",
+      "club": "Everton",
+      "note": "2 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        },
+        {
+          "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+          "publisher": "RotoWire (Adam Zdroik)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Calvert-Lewin",
+      "club": "Leeds",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Havertz",
+      "club": "Arsenal",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Ajer",
+      "club": "Brentford",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Raya",
+      "club": "Arsenal",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Kinsky",
+      "club": "Spurs",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Pickford",
+      "club": "Everton",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Kayode",
+      "club": "Brentford",
+      "note": "2 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Groß",
+      "club": "Brighton",
+      "note": "1 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Van Hecke",
+      "club": "Spurs",
+      "note": "1 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Barnes",
+      "club": "Newcastle",
+      "note": "1 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "type": "transfer_in",
+      "player": "Gibbs-White",
+      "club": "Nott'm Forest",
+      "note": "1 of 4 Scout Squad writers (GW17 only)",
+      "sources": [
+        {
+          "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+          "publisher": "Fantasy Football Scout (Scout Squad)",
+          "published": "2026-12-24"
+        }
+      ]
+    }
+  ]
+}

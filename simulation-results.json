@@ -1,49 +1,583 @@
 {
   "season": "2026-2027",
-  "gameweek": 11,
-  "deadline": "2026-11-21T11:00:00+00:00",
-  "team_sha256": "2f8089b840426f7c08bde64a4d8ff85209655ed4f91ba62b5da72c3977a76240",
-  "data_revision": "0bbd5722d2f6414be2f855afbbff574755b6c9b6",
-  "team_file": "C:\\Users\\Student.ADMINTR-DCRRLMU.004\\Documents\\FPL\\fpl-planner\\current-team.md",
-  "data_directory": "C:\\Users\\Student.ADMINTR-DCRRLMU.004\\Documents\\FPL\\fpl-planner\\FPL-Core-Insights\\data",
+  "gameweek": 17,
+  "deadline": "2026-12-26T11:00:00+00:00",
+  "team_sha256": "b38726deb0c3f33d79fe8f39d3832dad28d9147d5aaa0ca1c114511a1b910ba5",
+  "data_revision": "825045d47d2c0ea612f964fe03c9e737acc7aef9",
+  "expert_input": {
+    "path": "expert-input.json",
+    "sha256": "d1ff389d112894616a3da20c09e3edacfb677cc03cb7a17a6c46e4f0cce790d8",
+    "applied": true,
+    "reason": "Applied expert-input.json collected 2026-12-26T09:42:00+00:00.",
+    "season": "2026-2027",
+    "gameweek": 17,
+    "collected_at": "2026-12-26T09:42:00+00:00",
+    "news": [
+      {
+        "pid": "427",
+        "player": "Mbeumo",
+        "club": "Man Utd",
+        "status": "doubt",
+        "availability_by_gw": {
+          "17": 0.5,
+          "18": 0.5,
+          "19": 0.5
+        },
+        "summary": "Foot problem: seen limping after the GW16 defeat at Arsenal. The club has given no update or timescale.",
+        "sources": [
+          {
+            "url": "https://www.espn.in/football/story/_/id/50877353/manchester-united-vs-nottingham-forest-team-news-injury-updates",
+            "publisher": "ESPN",
+            "published": "2026-12-25",
+            "quote": ""
+          },
+          {
+            "url": "https://aljazeera.com/sports/2026/12/26/manchester-united-vs-nottingham-forest-premier-league-teams-prediction",
+            "publisher": "Al Jazeera",
+            "published": "2026-12-26",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "pid": "82",
+        "player": "Kelleher",
+        "club": "Brentford",
+        "status": "suspended",
+        "availability_by_gw": {
+          "17": 0.0,
+          "18": 1.0,
+          "19": 1.0
+        },
+        "summary": "One-match ban after his GW16 red card; available again from GW18.",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+            "publisher": "Fantasy Football Scout",
+            "published": "2026-12-23",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "pid": "464",
+        "player": "Wissa",
+        "club": "Newcastle",
+        "status": "suspended",
+        "availability_by_gw": {
+          "17": 0.0,
+          "18": 1.0,
+          "19": 1.0
+        },
+        "summary": "One-match ban for five bookings; available again from GW18.",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+            "publisher": "Fantasy Football Scout",
+            "published": "2026-12-23",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "pid": "579",
+        "player": "Araujo",
+        "club": "Liverpool",
+        "status": "suspended",
+        "availability_by_gw": {
+          "17": 0.0,
+          "18": 1.0,
+          "19": 1.0
+        },
+        "summary": "One-match ban for five bookings; available again from GW18.",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates",
+            "publisher": "Fantasy Football Scout",
+            "published": "2026-12-23",
+            "quote": ""
+          }
+        ]
+      }
+    ],
+    "picks": [
+      {
+        "type": "captain",
+        "pid": "411",
+        "player": "Haaland",
+        "club": "Man City",
+        "note": "First choice of both writers",
+        "sources": [
+          {
+            "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+            "publisher": "RotoWire (Adam Zdroik)",
+            "published": "2026-12-24",
+            "quote": ""
+          },
+          {
+            "url": "https://www.fantasyfootballhub.co.uk/articles/fpl-captain-gameweek-17-article-26-27",
+            "publisher": "Fantasy Football Hub (Chris Tan)",
+            "published": "2026-12-23",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "411",
+        "player": "Haaland",
+        "club": "Man City",
+        "note": "4 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "115",
+        "player": "De Cuyper",
+        "club": "Brighton",
+        "note": "4 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "4",
+        "player": "Gabriel",
+        "club": "Arsenal",
+        "note": "4 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "127",
+        "player": "Gomez",
+        "club": "Brighton",
+        "note": "4 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "106",
+        "player": "Thiago",
+        "club": "Brentford",
+        "note": "4 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          },
+          {
+            "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+            "publisher": "RotoWire (Adam Zdroik)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "362",
+        "player": "Jacquet",
+        "club": "Liverpool",
+        "note": "4 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "40",
+        "player": "Rogers",
+        "club": "Chelsea",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "366",
+        "player": "Wirtz",
+        "club": "Liverpool",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "109",
+        "player": "Verbruggen",
+        "club": "Brighton",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "230",
+        "player": "Branthwaite",
+        "club": "Everton",
+        "note": "3 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          },
+          {
+            "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+            "publisher": "RotoWire (Adam Zdroik)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "95",
+        "player": "O.Dango",
+        "club": "Brentford",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "165",
+        "player": "João Pedro",
+        "club": "Chelsea",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "167",
+        "player": "Delap",
+        "club": "Nott'm Forest",
+        "note": "3 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "426",
+        "player": "B.Fernandes",
+        "club": "Man Utd",
+        "note": "2 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          },
+          {
+            "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+            "publisher": "RotoWire (Adam Zdroik)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "249",
+        "player": "Barry",
+        "club": "Everton",
+        "note": "2 of 4 Scout Squad writers (GW17 only), and a RotoWire pick",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          },
+          {
+            "url": "https://www.rotowire.com/soccer/article/fpl-gameweek-17-rankings-best-players-captain-picks-gw17-152870",
+            "publisher": "RotoWire (Adam Zdroik)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "346",
+        "player": "Calvert-Lewin",
+        "club": "Leeds",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "26",
+        "player": "Havertz",
+        "club": "Arsenal",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "87",
+        "player": "Ajer",
+        "club": "Brentford",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "1",
+        "player": "Raya",
+        "club": "Arsenal",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "496",
+        "player": "Kinsky",
+        "club": "Spurs",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "226",
+        "player": "Pickford",
+        "club": "Everton",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "88",
+        "player": "Kayode",
+        "club": "Brentford",
+        "note": "2 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "124",
+        "player": "Groß",
+        "club": "Brighton",
+        "note": "1 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "112",
+        "player": "Van Hecke",
+        "club": "Spurs",
+        "note": "1 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "453",
+        "player": "Barnes",
+        "club": "Newcastle",
+        "note": "1 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      },
+      {
+        "type": "transfer_in",
+        "pid": "480",
+        "player": "Gibbs-White",
+        "club": "Nott'm Forest",
+        "note": "1 of 4 Scout Squad writers (GW17 only)",
+        "sources": [
+          {
+            "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/the-scout-squad-our-top-picks-for-fpl-gameweek-17-3",
+            "publisher": "Fantasy Football Scout (Scout Squad)",
+            "published": "2026-12-24",
+            "quote": ""
+          }
+        ]
+      }
+    ]
+  },
+  "team_file": "/Users/judehards/Documents/fpl-planner/current-team.md",
+  "data_directory": "/Users/judehards/Documents/fpl-planner/FPL-Core-Insights/data",
   "training_gameweeks": [
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
     9,
-    10
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
   ],
   "training_matches": 80,
   "iterations": 20000,
   "pilot_iterations": 10000,
   "seed": 42,
-  "expected_points": 58.81105,
-  "median": 58.0,
-  "p10": 41.0,
-  "p90": 77.0,
-  "monte_carlo_standard_error": 0.09814684933851292,
-  "captain": "Van Hecke",
-  "vice_captain": "Barry",
+  "expected_points": 56.23575,
+  "median": 55.0,
+  "p10": 40.0,
+  "p90": 74.0,
+  "monte_carlo_standard_error": 0.09461644260082663,
+  "captain": "B.Fernandes",
+  "vice_captain": "Haaland",
   "starting_xi": [
     "Raya",
     "Gabriel",
-    "Konsa",
     "Van Hecke",
     "De Cuyper",
-    "Rogers",
-    "Tavernier",
+    "B.Fernandes",
+    "Lewis-Potter",
     "Groß",
-    "Evanilson",
+    "Gomez",
+    "Calvert-Lewin",
     "Barry",
     "Haaland"
   ],
   "bench_order": [
     "Ajer",
-    "Mbeumo",
-    "Lewis-Potter",
+    "Tavernier",
+    "Konsa",
     "Scherpen"
   ],
   "players": [
@@ -52,23 +586,23 @@
       "club": "Arsenal",
       "position": "GKP",
       "role": "XI",
-      "expected_points": 4.23525,
-      "selection_expected_points": 4.2271,
-      "expected_team_contribution": 4.23525,
-      "expected_minutes": 90.0,
+      "expected_points": 3.1386,
+      "selection_expected_points": 3.0998,
+      "expected_team_contribution": 3.1386,
+      "expected_minutes": 88.28955,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
-      "availability": 1.0,
+      "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.0,
-        "expected_assists": 0.0012126527919258995,
-        "saves": 2.4123829239774874,
+        "expected_goals": 6.240423762106258e-05,
+        "expected_assists": 0.0008289312637907456,
+        "saves": 2.9300287319854004,
         "defensive_contribution": 0.0,
-        "yellow_cards": 0.12914998242991146,
-        "red_cards": 0.0,
-        "own_goals": 0.00738205167780794,
-        "penalties_saved": 0.03822078025638236,
+        "yellow_cards": 0.07171725985514367,
+        "red_cards": 0.0052416275054278875,
+        "own_goals": 0.005200353135088548,
+        "penalties_saved": 0.0052416275054278875,
         "penalties_missed": 0.0
       }
     },
@@ -77,23 +611,23 @@
       "club": "Ipswich Town",
       "position": "GKP",
       "role": "Reserve GK",
-      "expected_points": 0.32345,
-      "selection_expected_points": 0.3424,
+      "expected_points": 0.0,
+      "selection_expected_points": 0.0,
       "expected_team_contribution": 0.0,
-      "expected_minutes": 9.7695,
-      "appearance_probability": 0.10855,
+      "expected_minutes": 0.0,
+      "appearance_probability": 0,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.0,
-        "expected_assists": 0.00191568029077993,
-        "saves": 2.952159693930273,
+        "expected_goals": 0.00014582666581998044,
+        "expected_assists": 0.0019370524663175723,
+        "saves": 3.2203573100288847,
         "defensive_contribution": 0.0,
-        "yellow_cards": 0.0351427645241367,
-        "red_cards": 0.0,
-        "own_goals": 0.015164556928127099,
-        "penalties_saved": 0.006018058405085151,
+        "yellow_cards": 0.10144769184170178,
+        "red_cards": 0.012248672393505237,
+        "own_goals": 0.012152222151665037,
+        "penalties_saved": 0.012248672393505237,
         "penalties_missed": 0.0
       }
     },
@@ -102,22 +636,22 @@
       "club": "Arsenal",
       "position": "DEF",
       "role": "XI",
-      "expected_points": 5.1648,
-      "selection_expected_points": 5.1562,
-      "expected_team_contribution": 5.1648,
+      "expected_points": 3.5063,
+      "selection_expected_points": 3.5015,
+      "expected_team_contribution": 3.5063,
       "expected_minutes": 90.0,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.11152498365162936,
-        "expected_assists": 0.03521738947651231,
+        "expected_goals": 0.07204443600503713,
+        "expected_assists": 0.03544297339811112,
         "saves": 0.0,
-        "defensive_contribution": 9.186240538005348,
-        "yellow_cards": 0.12488489476892077,
-        "red_cards": 0.0043686054268676664,
-        "own_goals": 0.0035195905941252737,
+        "defensive_contribution": 7.809594004508114,
+        "yellow_cards": 0.2267834310947661,
+        "red_cards": 0.004191470189744517,
+        "own_goals": 0.003026920751073796,
         "penalties_saved": 0.0,
         "penalties_missed": 0.0
       }
@@ -126,23 +660,23 @@
       "name": "Konsa",
       "club": "Arsenal",
       "position": "DEF",
-      "role": "XI",
-      "expected_points": 5.04095,
-      "selection_expected_points": 5.049,
-      "expected_team_contribution": 5.04095,
-      "expected_minutes": 90.0,
-      "appearance_probability": 1,
-      "autosub_probability": 0.0,
+      "role": "Bench 3",
+      "expected_points": 2.1795,
+      "selection_expected_points": 2.1043,
+      "expected_team_contribution": 0.0865,
+      "expected_minutes": 61.5285,
+      "appearance_probability": 0.68365,
+      "autosub_probability": 0.02645,
       "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.0727244124817091,
-        "expected_assists": 0.02717107824562211,
+        "expected_goals": 0.038005343067765596,
+        "expected_assists": 0.03439250516194408,
         "saves": 0.0,
-        "defensive_contribution": 8.474388895147094,
-        "yellow_cards": 0.08959368366229739,
-        "red_cards": 0.0043686054268676664,
-        "own_goals": 0.0035195905941252737,
+        "defensive_contribution": 7.749186129183152,
+        "yellow_cards": 0.2135456471238899,
+        "red_cards": 0.00512796496278271,
+        "own_goals": 0.0037032217465376885,
         "penalties_saved": 0.0,
         "penalties_missed": 0.0
       }
@@ -152,22 +686,22 @@
       "club": "Brentford",
       "position": "DEF",
       "role": "Bench 1",
-      "expected_points": 3.71885,
-      "selection_expected_points": 3.7005,
-      "expected_team_contribution": 0.0,
-      "expected_minutes": 90.0,
-      "appearance_probability": 1,
-      "autosub_probability": 0.0,
-      "availability": 1.0,
+      "expected_points": 3.0661,
+      "selection_expected_points": 3.0398,
+      "expected_team_contribution": 0.59195,
+      "expected_minutes": 72.5175,
+      "appearance_probability": 0.80575,
+      "autosub_probability": 0.15775,
+      "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.05558291930955079,
-        "expected_assists": 0.04014618343440081,
+        "expected_goals": 0.11945141033608285,
+        "expected_assists": 0.06340281174463469,
         "saves": 0.0,
-        "defensive_contribution": 9.380947834277642,
-        "yellow_cards": 0.2867798337246767,
-        "red_cards": 0.0043686054268676664,
-        "own_goals": 0.0035195905941252737,
+        "defensive_contribution": 8.25308605123006,
+        "yellow_cards": 0.13616621620556393,
+        "red_cards": 0.004720350596719201,
+        "own_goals": 0.0034088581158259004,
         "penalties_saved": 0.0,
         "penalties_missed": 0.0
       }
@@ -176,23 +710,23 @@
       "name": "Van Hecke",
       "club": "Spurs",
       "position": "DEF",
-      "role": "XI (C)",
-      "expected_points": 5.7569,
-      "selection_expected_points": 5.7434,
-      "expected_team_contribution": 11.5138,
-      "expected_minutes": 90.0,
-      "appearance_probability": 1,
+      "role": "XI",
+      "expected_points": 3.31945,
+      "selection_expected_points": 3.3421,
+      "expected_team_contribution": 3.31945,
+      "expected_minutes": 67.077,
+      "appearance_probability": 0.80485,
       "autosub_probability": 0.0,
       "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.16269573972308438,
-        "expected_assists": 0.0702144250983592,
+        "expected_goals": 0.10042097524355925,
+        "expected_assists": 0.06243829509315914,
         "saves": 0.0,
-        "defensive_contribution": 8.120468457470212,
-        "yellow_cards": 0.1900791290477017,
-        "red_cards": 0.0043686054268676664,
-        "own_goals": 0.0035195905941252737,
+        "defensive_contribution": 8.229944658346326,
+        "yellow_cards": 0.18319128045775257,
+        "red_cards": 0.004915722353894751,
+        "own_goals": 0.003549948186659607,
         "penalties_saved": 0.0,
         "penalties_missed": 0.0
       }
@@ -202,99 +736,99 @@
       "club": "Brighton",
       "position": "DEF",
       "role": "XI",
-      "expected_points": 4.48425,
-      "selection_expected_points": 4.4941,
-      "expected_team_contribution": 4.48425,
-      "expected_minutes": 81.193,
+      "expected_points": 4.5567,
+      "selection_expected_points": 4.6511,
+      "expected_team_contribution": 4.5567,
+      "expected_minutes": 81.4171,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.1284159193078897,
-        "expected_assists": 0.13524049676442812,
+        "expected_goals": 0.2303596623435387,
+        "expected_assists": 0.1805359180602572,
         "saves": 0.0,
-        "defensive_contribution": 5.644301158445787,
-        "yellow_cards": 0.29050845774670503,
-        "red_cards": 0.004629936120537724,
-        "own_goals": 0.0037301330811488403,
+        "defensive_contribution": 5.396520773322165,
+        "yellow_cards": 0.1949147878253867,
+        "red_cards": 0.0044350043595142875,
+        "own_goals": 0.0032027918890518946,
         "penalties_saved": 0.0,
         "penalties_missed": 0.0
       }
     },
     {
-      "name": "Rogers",
-      "club": "Chelsea",
+      "name": "B.Fernandes",
+      "club": "Man Utd",
       "position": "MID",
-      "role": "XI",
-      "expected_points": 3.8784,
-      "selection_expected_points": 3.8684,
-      "expected_team_contribution": 3.8784,
-      "expected_minutes": 89.1436,
+      "role": "XI (C)",
+      "expected_points": 6.32905,
+      "selection_expected_points": 6.343,
+      "expected_team_contribution": 12.6581,
+      "expected_minutes": 90.0,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
-      "availability": 1.0,
+      "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.23327411132338943,
-        "expected_assists": 0.08167285485738617,
+        "expected_goals": 0.3816136414547015,
+        "expected_assists": 0.28995232364056195,
         "saves": 0.0,
-        "defensive_contribution": 8.402245940894499,
-        "yellow_cards": 0.2792428850916277,
-        "red_cards": 0.00412977487745769,
-        "own_goals": 0.0009607907014742766,
+        "defensive_contribution": 7.628820897206214,
+        "yellow_cards": 0.16466662973047366,
+        "red_cards": 0.0024091586648918115,
+        "own_goals": 0.0003410143715462557,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.001139571301279946
+        "penalties_missed": 0.00021482559251389944
       }
     },
     {
       "name": "Tavernier",
       "club": "Bournemouth",
       "position": "MID",
-      "role": "XI",
-      "expected_points": 4.55785,
-      "selection_expected_points": 4.569,
-      "expected_team_contribution": 4.55785,
-      "expected_minutes": 84.3217,
+      "role": "Bench 2",
+      "expected_points": 3.02535,
+      "selection_expected_points": 3.0183,
+      "expected_team_contribution": 0.0,
+      "expected_minutes": 73.8219,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.34847605296668843,
-        "expected_assists": 0.12596626015798706,
+        "expected_goals": 0.16829973265287837,
+        "expected_assists": 0.17899932720021566,
         "saves": 0.0,
-        "defensive_contribution": 8.232856981559769,
-        "yellow_cards": 0.3347636288872269,
-        "red_cards": 0.004261023950350851,
-        "own_goals": 0.0009913257530339149,
+        "defensive_contribution": 7.0053602099396555,
+        "yellow_cards": 0.14419639235302972,
+        "red_cards": 0.0026851467750103144,
+        "own_goals": 0.00038008025512537914,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0011757882092777788
+        "penalties_missed": 0.0002394355570409395
       }
     },
     {
       "name": "Lewis-Potter",
       "club": "Brentford",
       "position": "MID",
-      "role": "Bench 3",
-      "expected_points": 2.81735,
-      "selection_expected_points": 2.8265,
-      "expected_team_contribution": 0.0,
-      "expected_minutes": 73.5068,
+      "role": "XI",
+      "expected_points": 3.7552,
+      "selection_expected_points": 3.7408,
+      "expected_team_contribution": 3.7552,
+      "expected_minutes": 71.8311,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.11117400593255794,
-        "expected_assists": 0.10269389818089204,
+        "expected_goals": 0.2033005001163924,
+        "expected_assists": 0.16849011927312132,
         "saves": 0.0,
-        "defensive_contribution": 8.28774407437547,
-        "yellow_cards": 0.10085281461860918,
-        "red_cards": 0.004593823330064104,
-        "own_goals": 0.0010687514139894922,
+        "defensive_contribution": 8.591663280891815,
+        "yellow_cards": 0.1065100641747521,
+        "red_cards": 0.0027273402282503505,
+        "own_goals": 0.00038605270274773756,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0012676209685584632
+        "penalties_missed": 0.0002431979632803415
       }
     },
     {
@@ -302,187 +836,187 @@
       "club": "Brighton",
       "position": "MID",
       "role": "XI",
-      "expected_points": 4.48345,
-      "selection_expected_points": 4.498,
-      "expected_team_contribution": 4.48345,
-      "expected_minutes": 87.514,
+      "expected_points": 4.6497,
+      "selection_expected_points": 4.6308,
+      "expected_team_contribution": 4.6497,
+      "expected_minutes": 90.0,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.27770738610788576,
-        "expected_assists": 0.22066435005516066,
+        "expected_goals": 0.2465665197890655,
+        "expected_assists": 0.2744568925857702,
         "saves": 0.0,
-        "defensive_contribution": 7.00017951096287,
-        "yellow_cards": 0.30558597245879965,
-        "red_cards": 0.0041720783156587345,
-        "own_goals": 0.09131597725024454,
+        "defensive_contribution": 7.081148740512238,
+        "yellow_cards": 0.12209486033516977,
+        "red_cards": 0.0024091586648918115,
+        "own_goals": 0.0003410143715462557,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0011512445245305696
+        "penalties_missed": 0.00021482559251389944
       }
     },
     {
-      "name": "Mbeumo",
-      "club": "Man Utd",
+      "name": "Gomez",
+      "club": "Brighton",
       "position": "MID",
-      "role": "Bench 2",
-      "expected_points": 3.51355,
-      "selection_expected_points": 3.5086,
-      "expected_team_contribution": 0.0,
-      "expected_minutes": 88.0696,
+      "role": "XI",
+      "expected_points": 4.8573,
+      "selection_expected_points": 4.8503,
+      "expected_team_contribution": 4.8573,
+      "expected_minutes": 80.56925,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.24419589877038825,
-        "expected_assists": 0.11543345362815331,
+        "expected_goals": 0.2552630806831867,
+        "expected_assists": 0.20629338186758794,
         "saves": 0.0,
-        "defensive_contribution": 5.451927617595727,
-        "yellow_cards": 0.20476922817537702,
-        "red_cards": 0.004158824208047154,
-        "own_goals": 0.0009675490182209734,
+        "defensive_contribution": 10.041330929328685,
+        "yellow_cards": 0.1001204123676847,
+        "red_cards": 0.002563724192968133,
+        "own_goals": 0.0003628929913265884,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0011475871821556433
+        "penalties_missed": 0.0002286082593158432
       }
     },
     {
-      "name": "Evanilson",
-      "club": "Bournemouth",
+      "name": "Calvert-Lewin",
+      "club": "Leeds",
       "position": "FWD",
       "role": "XI",
-      "expected_points": 5.1264,
-      "selection_expected_points": 5.1382,
-      "expected_team_contribution": 5.1264,
-      "expected_minutes": 83.60415,
+      "expected_points": 5.3281,
+      "selection_expected_points": 5.3903,
+      "expected_team_contribution": 5.3281,
+      "expected_minutes": 88.6448,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
-      "availability": 1.0,
+      "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.5369837785142867,
-        "expected_assists": 0.07776147437344137,
+        "expected_goals": 0.8399849110013397,
+        "expected_assists": 0.05229376099116842,
         "saves": 0.0,
-        "defensive_contribution": 6.349754111960369,
-        "yellow_cards": 0.06798333592052735,
-        "red_cards": 0.010959163135319992,
+        "defensive_contribution": 3.4102663429708393,
+        "yellow_cards": 0.04458034988860322,
+        "red_cards": 0.002432164040219714,
         "own_goals": 0.0,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0016890537713167106
+        "penalties_missed": 0.14782962005269917
       }
     },
     {
       "name": "Barry",
       "club": "Everton",
       "position": "FWD",
-      "role": "XI (VC)",
-      "expected_points": 5.5315,
-      "selection_expected_points": 5.5455,
-      "expected_team_contribution": 5.5315,
-      "expected_minutes": 87.3625,
+      "role": "XI",
+      "expected_points": 4.4049,
+      "selection_expected_points": 4.4314,
+      "expected_team_contribution": 4.4049,
+      "expected_minutes": 81.3602,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1.0,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.6179065426697284,
-        "expected_assists": 0.06707350690691105,
+        "expected_goals": 0.47935679623945165,
+        "expected_assists": 0.03461287833786434,
         "saves": 0.0,
-        "defensive_contribution": 3.9444481839072365,
-        "yellow_cards": 0.06627947353548486,
-        "red_cards": 0.010684494268531155,
+        "defensive_contribution": 2.714997984081326,
+        "yellow_cards": 0.04682374953276679,
+        "red_cards": 0.002554556887202981,
         "own_goals": 0.0,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0016467211151107105
+        "penalties_missed": 0.005696729972917734
       }
     },
     {
       "name": "Haaland",
       "club": "Man City",
       "position": "FWD",
-      "role": "XI",
-      "expected_points": 4.7944,
-      "selection_expected_points": 4.8013,
-      "expected_team_contribution": 4.7944,
-      "expected_minutes": 88.9286,
+      "role": "XI (VC)",
+      "expected_points": 5.38295,
+      "selection_expected_points": 5.4092,
+      "expected_team_contribution": 5.38295,
+      "expected_minutes": 90.0,
       "appearance_probability": 1,
       "autosub_probability": 0.0,
       "availability": 1,
       "history_games": 8,
       "rates_per_90": {
-        "expected_goals": 0.5254050001120597,
-        "expected_assists": 0.06852510274364836,
+        "expected_goals": 0.7835879569891963,
+        "expected_assists": 0.0425481292070415,
         "saves": 0.0,
-        "defensive_contribution": 3.2141609946555456,
-        "yellow_cards": 0.06561482261274715,
-        "red_cards": 0.010577350101630629,
+        "defensive_contribution": 3.9850639511382924,
+        "yellow_cards": 0.04419185775870879,
+        "red_cards": 0.0024109691283224623,
         "own_goals": 0.0,
         "penalties_saved": 0.0,
-        "penalties_missed": 0.0016302077867713714
+        "penalties_missed": 0.005376525442004213
       }
     }
   ],
   "fixtures": [
     {
-      "home": "Coventry City",
-      "away": "Crystal Palace",
-      "home_xg": 1.6952582772920048,
-      "away_xg": 1.4234351554498221
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "home_xg": 1.4950791092777882,
+      "away_xg": 1.514811661326502
     },
     {
       "home": "Hull City",
-      "away": "Brighton",
-      "home_xg": 1.1214003730702167,
-      "away_xg": 1.5845060196422498
+      "away": "Liverpool",
+      "home_xg": 1.2838075103926387,
+      "away_xg": 1.5227982700220655
+    },
+    {
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "home_xg": 1.4867725228726363,
+      "away_xg": 1.7677369922402058
     },
     {
       "home": "Aston Villa",
-      "away": "Sunderland",
-      "home_xg": 1.8533335282800307,
-      "away_xg": 1.698234252814365
-    },
-    {
-      "home": "Man City",
-      "away": "Fulham",
-      "home_xg": 1.6975012069800415,
-      "away_xg": 1.412888907588923
-    },
-    {
-      "home": "Chelsea",
       "away": "Leeds",
-      "home_xg": 1.1834208641877002,
-      "away_xg": 1.4126040143162988
+      "home_xg": 1.6126780253232251,
+      "away_xg": 1.3919065725353181
     },
     {
-      "home": "Newcastle",
-      "away": "Arsenal",
-      "home_xg": 0.9646949499980275,
-      "away_xg": 1.580642306140742
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "home_xg": 1.7425261049670622,
+      "away_xg": 1.5636223148870914
     },
     {
-      "home": "Liverpool",
-      "away": "Man Utd",
-      "home_xg": 1.7501675634010696,
-      "away_xg": 1.1560567695465254
+      "home": "Man Utd",
+      "away": "Nott'm Forest",
+      "home_xg": 2.297717773801274,
+      "away_xg": 1.7654136907129425
     },
     {
-      "home": "Brentford",
-      "away": "Everton",
-      "home_xg": 1.1940431418499786,
-      "away_xg": 1.4072465204559106
+      "home": "Everton",
+      "away": "Sunderland",
+      "home_xg": 1.5356389320978985,
+      "away_xg": 1.2526939905022174
     },
     {
       "home": "Spurs",
-      "away": "Ipswich Town",
-      "home_xg": 1.6611829078862637,
-      "away_xg": 0.9224152832725
+      "away": "Bournemouth",
+      "home_xg": 1.8794581804193626,
+      "away_xg": 1.0781284651146612
     },
     {
-      "home": "Bournemouth",
-      "away": "Nott'm Forest",
-      "home_xg": 1.5412931691037328,
-      "away_xg": 1.1044015143488801
+      "home": "Fulham",
+      "away": "Brighton",
+      "home_xg": 1.403048302002417,
+      "away_xg": 1.6722170519596768
+    },
+    {
+      "home": "Newcastle",
+      "away": "Man City",
+      "home_xg": 1.390671328759574,
+      "away_xg": 1.367310938448145
     }
   ],
   "warnings": [],
@@ -495,6 +1029,7 @@
     "Bonus is drawn independently from historical appearance distributions, not a match-wide BPS ranking.",
     "Defensive actions and rare events use independent Poisson rates. Dismissal timing and bench cards are not modelled.",
     "Percentiles describe simulated match variation, not uncertainty in estimated rates or future team news.",
-    "Training excludes multi-fixture player-gameweeks; future doubles are simulated match by match."
+    "Training excludes multi-fixture player-gameweeks; future doubles are simulated match by match.",
+    "Reviewed expert news in expert-input.json replaces the local availability flag for the players it lists. Like the local flag, it can double-count absences already present in minute samples."
   ]
 }
